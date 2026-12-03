@@ -156,6 +156,23 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     });
 
     list.push({
+      id: "action-download-angel-compendium",
+      title: "Download Angel Master Compendium",
+      subtitle: "Full summary of all prompts, architecture, voice tones, and evolution",
+      category: "Actions",
+      icon: <FileText className="w-4 h-4 text-purple-400" />,
+      action: () => {
+        const link = document.createElement("a");
+        link.href = "/docs/ANGEL_MASTER_COMPENDIUM.md";
+        link.download = "ANGEL_MASTER_COMPENDIUM.md";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        onClose();
+      },
+    });
+
+    list.push({
       id: "action-read-aloud-chat",
       title: "Read Aloud Conversation",
       subtitle: "Auditory playback of chat messages using Web Speech API",
